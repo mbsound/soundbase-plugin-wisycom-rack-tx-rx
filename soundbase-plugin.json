@@ -1,0 +1,1136 @@
+{
+  "manifestVersion": 1,
+  "id": "wisycom-rack-tx-rx",
+  "name": "Wisycom Rack Tx Rx",
+  "version": "0.1.0",
+  "license": "MIT",
+  "platforms": [
+    "darwin-arm64",
+    "darwin-x64",
+    "win32-x64"
+  ],
+  "repository": "https://github.com/mbsound/soundbase-plugin-wisycom-rack-tx-rx",
+  "maintainers": [
+    {
+      "name": "Matt Bell",
+      "email": "matt@mbsound.org"
+    }
+  ],
+  "contract": {
+    "core": "1.6",
+    "modules": {
+      "ChannelMonitoring": "1.3",
+      "PropertyControl": "1.1"
+    }
+  },
+  "runtime": {
+    "type": "node",
+    "entrypoint": "main.js"
+  },
+  "deployment": [
+    "managed"
+  ],
+  "template": {
+    "name": "soundbase-plugin-template",
+    "version": "1.0.22"
+  },
+  "products": [
+    {
+      "deviceTypeId": "plugin:wisycom-rack-tx-rx/mrk980",
+      "manufacturer": {
+        "id": "wisycom",
+        "name": "Wisycom"
+      },
+      "model": {
+        "id": "mrk980",
+        "name": "MRK980",
+        "displayName": "MRK980"
+      },
+      "family": {
+        "id": "wisycom-mrk",
+        "name": "Wisycom MRK rack receivers"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "meters": true,
+        "battery": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2
+      },
+      "channelName": {
+        "maxLength": 12,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "meters.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RFA",
+            "scale": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rfB",
+            "metric": "RF_LEVEL",
+            "label": "RFB",
+            "scale": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.margin",
+            "metric": "QUALITY",
+            "label": "LM",
+            "scale": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.afDeviation",
+            "metric": "AUDIO_LEVEL",
+            "label": "Dev",
+            "scale": {
+              "min": 0,
+              "max": 125
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.pllUnlocked",
+            "label": "PLL",
+            "tone": "destructive",
+            "visibleWhen": {
+              "bind": "meters.pllUnlocked",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.afPeak",
+            "label": "Over",
+            "tone": "destructive"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.div1",
+            "label": "RF A",
+            "tone": "info"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.div2",
+            "label": "RF B",
+            "tone": "info"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.mainOut",
+            "label": "Main",
+            "tone": "success"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.auxOut",
+            "label": "Aux",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.nsq",
+            "label": "NSQ",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.RxBand",
+            "label": "RX BW",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "meters.batteryValid",
+              "equals": true
+            }
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "tone": "success",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "meters.batteryTone",
+              "equals": "success"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "tone": "warning",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "meters.batteryTone",
+              "equals": "warning"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "tone": "destructive",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "meters.batteryTone",
+              "equals": "destructive"
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.tuned",
+            "label": "Memory",
+            "format": "text",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.Compander",
+            "label": "Comp.",
+            "format": "text",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "meters.subcarrier",
+            "label": "Subcarr.",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.retuneTarget",
+            "label": "Retune",
+            "format": "text",
+            "region": "detail"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:wisycom-rack-tx-rx/mrk950",
+      "manufacturer": {
+        "id": "wisycom",
+        "name": "Wisycom"
+      },
+      "model": {
+        "id": "mrk950",
+        "name": "MRK950",
+        "displayName": "MRK950"
+      },
+      "family": {
+        "id": "wisycom-mrk",
+        "name": "Wisycom MRK rack receivers"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2
+      },
+      "channelName": {
+        "maxLength": 12,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "meters.rfBarA",
+            "metric": "RF_LEVEL",
+            "label": "RFA",
+            "scale": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.div1",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "tone": "info",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rfBarB",
+            "metric": "RF_LEVEL",
+            "label": "RFB",
+            "scale": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.div2",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "tone": "info",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.devBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "Dev",
+            "scale": {
+              "min": 0,
+              "max": 125,
+              "steps": 10,
+              "warnAt": 100,
+              "alarmAt": 112.5
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.afPeak",
+            "metric": "AUDIO_PEAK",
+            "label": "Ovr",
+            "tone": "destructive",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "RFA",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "RFB",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "Dev",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.cardChannel",
+            "label": "Channel",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.cardGroup",
+            "label": "Group",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.cardNr",
+            "label": "NR",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.lineOn",
+            "label": "LINE",
+            "tone": "success"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.comOn",
+            "label": "COM",
+            "tone": "success"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.gpiOn",
+            "label": "GPI",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.cardLock",
+            "label": "Panel",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.pllUnlocked",
+            "label": "PLL",
+            "tone": "destructive",
+            "visibleWhen": {
+              "bind": "meters.pllUnlocked",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "meters.batteryValid",
+              "equals": true
+            }
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "meters.batteryValid",
+              "equals": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:wisycom-rack-tx-rx/mrk960",
+      "manufacturer": {
+        "id": "wisycom",
+        "name": "Wisycom"
+      },
+      "model": {
+        "id": "mrk960",
+        "name": "MRK960",
+        "displayName": "MRK960"
+      },
+      "family": {
+        "id": "wisycom-mrk",
+        "name": "Wisycom MRK rack receivers"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2
+      },
+      "channelName": {
+        "maxLength": 12,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "meters.rfBarA",
+            "metric": "RF_LEVEL",
+            "label": "RFA",
+            "scale": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.div1",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "tone": "info",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rfBarB",
+            "metric": "RF_LEVEL",
+            "label": "RFB",
+            "scale": {
+              "min": 0,
+              "max": 70
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.div2",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "tone": "info",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.devBar",
+            "metric": "AUDIO_LEVEL",
+            "label": "Dev",
+            "scale": {
+              "min": 0,
+              "max": 125,
+              "steps": 10,
+              "warnAt": 100,
+              "alarmAt": 112.5
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.afPeak",
+            "metric": "AUDIO_PEAK",
+            "label": "Ovr",
+            "tone": "destructive",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "RFA",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "RFB",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "Dev",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.cardChannel",
+            "label": "Channel",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.cardGroup",
+            "label": "Group",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.cardNr",
+            "label": "NR",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.lineOn",
+            "label": "LINE",
+            "tone": "success"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.comOn",
+            "label": "COM",
+            "tone": "success"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.gpiOn",
+            "label": "GPI",
+            "tone": "success"
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.cardLock",
+            "label": "Panel",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.pllUnlocked",
+            "label": "PLL",
+            "tone": "destructive",
+            "visibleWhen": {
+              "bind": "meters.pllUnlocked",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "meters.batteryValid",
+              "equals": true
+            }
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "meters.batteryValid",
+              "equals": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:wisycom-rack-tx-rx/mrk920",
+      "manufacturer": {
+        "id": "wisycom",
+        "name": "Wisycom"
+      },
+      "model": {
+        "id": "mrk920",
+        "name": "MRK920",
+        "displayName": "MRK920"
+      },
+      "family": {
+        "id": "wisycom-mrk",
+        "name": "Wisycom MRK rack receivers"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 8
+      },
+      "channelName": {
+        "maxLength": 8,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "meters.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RFA",
+            "scale": {
+              "min": 0,
+              "max": 70
+            },
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rfB",
+            "metric": "RF_LEVEL",
+            "label": "RFB",
+            "scale": {
+              "min": 0,
+              "max": 70
+            },
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.deviationKHz",
+            "metric": "AUDIO_LEVEL",
+            "label": "Dev",
+            "scale": {
+              "min": 0,
+              "max": 125
+            },
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.overDeviation",
+            "label": "Over",
+            "tone": "destructive",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.antA",
+            "label": "A",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.antB",
+            "label": "B",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.line",
+            "label": "LINE",
+            "tone": "success",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.com",
+            "label": "COM",
+            "tone": "success",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.tsq",
+            "label": "TSQ",
+            "tone": "success",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.det",
+            "label": "DET",
+            "tone": "success",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.gpi",
+            "label": "GPI",
+            "tone": "success",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "text",
+            "text": "No module",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "empty"
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.batteryValid",
+              "equals": true
+            }
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.batteryValid",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.channelMemory",
+            "label": "Gr/Ch",
+            "format": "text",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.card",
+              "equals": "rx"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.wisycom-rack-tx-rx.settings.panelLock",
+            "label": "Lock",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.panelLock",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.wisycom-rack-tx-rx.settings.pllAlarm",
+            "label": "Pll not locked!",
+            "tone": "destructive",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.pllAlarm",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.error",
+            "label": "Error",
+            "format": "text",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.errorShown",
+              "equals": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:wisycom-rack-tx-rx/mpa221",
+      "manufacturer": {
+        "id": "wisycom",
+        "name": "Wisycom"
+      },
+      "model": {
+        "id": "mpa221",
+        "name": "MPA221",
+        "displayName": "MPA221"
+      },
+      "family": {
+        "id": "wisycom-mpa",
+        "name": "Wisycom MPA RF power amplifiers"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true
+      },
+      "traits": {
+        "isTransmitter": true,
+        "isRackDevice": true,
+        "channelCount": 2
+      },
+      "channelName": {
+        "maxLength": 12,
+        "allowsSpaces": true,
+        "allowedChars": "^[a-zA-Z0-9_\\- ]*$"
+      },
+      "layout": {
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "meters.forwardDb",
+            "metric": "AUDIO_LEVEL",
+            "label": "FWD",
+            "scale": {
+              "min": 4.77,
+              "max": 34.77
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.reflectedDb",
+            "metric": "AUDIO_LEVEL",
+            "label": "REF",
+            "scale": {
+              "min": 4.77,
+              "max": 34.77
+            }
+          },
+          {
+            "type": "value",
+            "bind": "meters.powerMw",
+            "label": "Power",
+            "unit": "mW",
+            "format": "number",
+            "precision": 0
+          },
+          {
+            "type": "value",
+            "bind": "meters.swr",
+            "label": "SWR",
+            "format": "number",
+            "precision": 2
+          },
+          {
+            "type": "value",
+            "bind": "meters.amplifierTemperature",
+            "label": "Temp",
+            "unit": "°C",
+            "format": "number",
+            "precision": 0
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.txOn",
+            "label": "ON",
+            "tone": "success"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.primarySupply",
+            "label": "PRI",
+            "tone": "success"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.secondarySupply",
+            "label": "SEC",
+            "tone": "success"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.locked",
+            "label": "Lock"
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.outputProtection",
+            "label": "SWR",
+            "tone": "warning",
+            "on": 1,
+            "visibleWhen": {
+              "bind": "meters.outputProtection",
+              "equals": 1
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "meters.outputProtection",
+            "label": "P.Red",
+            "tone": "destructive",
+            "on": 2,
+            "visibleWhen": {
+              "bind": "meters.outputProtection",
+              "equals": 2
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.wisycom-rack-tx-rx.settings.errorText",
+            "label": "Error",
+            "format": "text",
+            "region": "footer",
+            "visibleWhen": {
+              "bind": "x.wisycom-rack-tx-rx.settings.errorShown",
+              "equals": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "pluginConfigFields": [
+    {
+      "id": "discoveryNote",
+      "type": "static-text",
+      "label": "Wisycom rack receivers (MRK980, MRK960, MRK950) and the MPA221 amplifier on this computer's network are found automatically. A unit takes one controller at a time: add each unit in one place only."
+    },
+    {
+      "id": "addresses",
+      "type": "textinput",
+      "label": "Additional unit addresses",
+      "default": "",
+      "help": "Comma-separated IP addresses to ask directly, for units on another subnet."
+    },
+    {
+      "id": "networkInterface",
+      "type": "textinput",
+      "label": "Network adapter",
+      "default": "",
+      "help": "Limit discovery to one adapter, by name (en0) or IPv4 address. Blank: every adapter."
+    },
+    {
+      "id": "broadcastDiscovery",
+      "type": "checkbox",
+      "label": "Search the local network",
+      "default": true
+    },
+    {
+      "id": "digiDiscovery",
+      "type": "checkbox",
+      "label": "Search for MRK920 racks",
+      "default": false,
+      "help": "Finds MRK920 racks on the network and asks each one what it is. This search cannot tell whether another controller is connected to a rack, so leave it off while one is."
+    },
+    {
+      "id": "diagnosticLogging",
+      "type": "checkbox",
+      "label": "Field diagnostic logs",
+      "default": false,
+      "help": "Reconnect the unit to start a local capture. The plugin log shows the file path."
+    },
+    {
+      "id": "simulate",
+      "type": "checkbox",
+      "label": "Simulated units (for checking settings and card layouts)",
+      "default": false,
+      "help": "Adds one simulated unit for every supported product, each at its own address starting 127.0.11.1, so every card and settings dialog can be looked at with nothing attached. Simulated units are not real: their values only change when you change them here."
+    },
+    {
+      "id": "port",
+      "type": "number",
+      "label": "Default data port",
+      "default": 2101,
+      "min": 1,
+      "max": 65535,
+      "step": 1
+    },
+    {
+      "id": "meterIntervalMs",
+      "type": "number",
+      "label": "Meter interval",
+      "unit": "ms",
+      "default": 250,
+      "min": 100,
+      "max": 5000,
+      "step": 50,
+      "help": "How often RF and audio levels are read."
+    },
+    {
+      "id": "refreshIntervalMs",
+      "type": "number",
+      "label": "Refresh interval",
+      "unit": "ms",
+      "default": 5000,
+      "min": 1000,
+      "max": 60000,
+      "step": 500,
+      "help": "How often every setting is read again."
+    }
+  ],
+  "stateKeys": [
+    "connection",
+    "deviceName",
+    "matrixZones",
+    "serial",
+    "channelName",
+    "frequency",
+    "meters",
+    "battery",
+    "slotBattery",
+    "slotTypes",
+    "txPower",
+    "rfState",
+    {
+      "key": "x.wisycom-rack-tx-rx.unit",
+      "scope": "device",
+      "op": "merge"
+    },
+    {
+      "key": "x.wisycom-rack-tx-rx.settings",
+      "scope": "channel",
+      "op": "merge"
+    }
+  ],
+  "deviceConfigFields": [
+    {
+      "id": "host",
+      "manualOnly": true,
+      "type": "textinput",
+      "label": "IP address",
+      "help": "The address of the unit's Ethernet port."
+    },
+    {
+      "id": "port",
+      "manualOnly": true,
+      "type": "number",
+      "label": "Data port",
+      "default": 2101,
+      "min": 1,
+      "max": 65535,
+      "step": 1,
+      "help": "The data port of the unit's Ethernet module. 2101 unless it was changed."
+    },
+    {
+      "id": "password",
+      "manualOnly": true,
+      "type": "textinput",
+      "label": "Unit password",
+      "help": "Only for a unit whose password was changed. Leave blank otherwise."
+    }
+  ]
+}
