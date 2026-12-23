@@ -559,7 +559,8 @@ test('the simulated unit shows every state of the card over time', async () => {
     assert.equal(dev.properties().find((p) => p.id === 'Compander').value.options.length, 13);
     // two minutes of the simulator's clock, a second at a time
     const seen = { tones: new Set(), rfA: new Set(), over: new Set(), pll: new Set(), scan: new Set(), div: new Set(), valid: new Set(), aux: new Set() };
-    const t0 = realNow();
+    // from the start of one of the simulator's 40 s rounds, so the run does not depend on when it is started
+    const t0 = Math.floor(realNow() / 40_000) * 40_000;
     for (let s = 0; s < 120; s++) {
       Date.now = () => t0 + s * 1000;
       assert.ok(await until(() => dev.pollStatus()), `a reading for second ${s}`);
